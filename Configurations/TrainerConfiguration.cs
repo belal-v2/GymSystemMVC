@@ -1,4 +1,5 @@
 using GymSystem.Models;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace GymSystem.Configurations
@@ -8,6 +9,11 @@ namespace GymSystem.Configurations
         public override void Configure(EntityTypeBuilder<Trainer> builder)
         {
             base.Configure(builder);
+            builder.Property(x => x.HireDate)
+               .HasDefaultValueSql("GETDATE()");
+
+            builder.Property(x => x.CreatedAt)
+                .HasDefaultValueSql("GETDATE()");
         }
     }
 }
